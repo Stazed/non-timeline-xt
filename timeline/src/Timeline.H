@@ -112,10 +112,7 @@ class Timeline : public Fl_Group
 
     static void draw_measure_cb ( nframes_t frame, const BBT &bbt, void * );
 
-    int _fpp;                                                 /* frames per pixel, power of two */
-
-//    nframes_t p1, p2;                                           /* cursors */
-    nframes_t _playhead;
+    int _fpp;      /* frames per pixel, power of two */
 
     /* not permitted */
     Timeline ( const Timeline &rhs );
@@ -170,6 +167,9 @@ public:
     static bool follow_playhead;
     static bool center_playhead;
     static bool playback_latency_compensation;
+#if FL_API_VERSION >= 10400
+    static int hold_playhead;
+#endif
 
     Tempo_Sequence *tempo_track;
     Time_Sequence  *time_track;

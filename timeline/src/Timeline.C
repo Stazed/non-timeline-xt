@@ -106,6 +106,13 @@ bool Timeline::follow_playhead = true;
 bool Timeline::center_playhead = true;
 bool Timeline::playback_latency_compensation = false;
 
+#if FL_API_VERSION >= 10400
+    // This holding is because when scaled on FLTK 1.4, there is excessive CPU usage due to 
+    // float >> int rounding and redrawing. So instead of constantly scrolling we only scroll
+    // every 60 frames when following playhead.
+int Timeline::hold_playhead = -1;
+#endif
+
 const float UPDATE_FREQ = 1.0f / 18.0f;
 
 /** g_snapshot is used for flagging the arrow nudging for very small amounts.
@@ -344,6 +351,9 @@ void
 Timeline::cb_scroll ( Fl_Widget * /* w */)
 {
     //adjust_panzoomer();
+#if FL_API_VERSION >= 10400
+        hold_playhead = -1;
+#endif
 
     if ( panzoomer->zoom_changed() )
     {
@@ -1877,12 +1887,7 @@ void
 Timeline::redraw_playhead ( void )
 {
     static int last_playhead_x = -1;
-#if FL_API_VERSION >= 10400
-    // This holding is because when scaled on FLTK 1.4, there is grid flickering due to 
-    // float >> int rounding, I guess. So instead of constantly scrolling we only scroll
-    // every 60 frames when following playhead.
-    static int hold_playhead = -1;
-#endif
+
     if ( transport->rolling )
     {
         // The case when jack transport is started by another client when recording is enabled.
