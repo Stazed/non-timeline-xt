@@ -294,7 +294,9 @@ Transport::locate ( nframes_t frame )
         /* so there isn't a race waiting for the transport to sync */
         this->frame = frame;
     }
-
+#if FL_API_VERSION >= 10400
+    timeline->hold_playhead = -1;
+#endif
     timeline->_created_new_takes = false;
 }
 

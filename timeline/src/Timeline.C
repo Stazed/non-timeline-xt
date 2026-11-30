@@ -1912,17 +1912,10 @@ Timeline::redraw_playhead ( void )
                                 stop();
                                 transport->locate( playback_home() );
                                 record();
-#if FL_API_VERSION >= 10400
-                                hold_playhead = -1;
-#endif
-
                             }
                             else
                             {
                                 transport->locate( playback_home() );
-#if FL_API_VERSION >= 10400
-                                hold_playhead = -1;
-#endif
                             }
                         }
                     }
